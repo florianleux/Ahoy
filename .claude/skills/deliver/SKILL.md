@@ -12,8 +12,8 @@ This harness orchestrates the pipeline from a GitHub issue to a merged PR. Each 
 Before starting any work, create a git worktree branched from the latest `main`:
 
 ```bash
-git fetch origin master
-git worktree add ../Ahoy-<issue-number> origin/master -b <type>/<issue-number>-<description>
+git fetch origin main
+git worktree add ../Ahoy-<issue-number> origin/main -b <type>/<issue-number>-<description>
 ```
 
 All implementation, commits, and PR creation happen inside this worktree. This keeps the main checkout clean and avoids interference from uncommitted changes on the issuing branch.
@@ -145,7 +145,7 @@ Load and follow the `commit` skill. Conventional commits (`feat:`, `fix:`, `refa
 ### 11. Merge to main
 
 ```bash
-git checkout master
+git checkout main
 git merge --ff-only <type>/<issue-number>-<description>
 git worktree remove ../Ahoy-<issue-number>
 ```
