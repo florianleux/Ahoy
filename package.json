@@ -17,7 +17,7 @@
     "animate.css": "^4.1.0",
     "lodash": "^4.17.21",
     "vue": "^3.5.42",
-    "vue-i18n": "^11.4.10",
+    "vue-i18n": "^11.4.22",
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
