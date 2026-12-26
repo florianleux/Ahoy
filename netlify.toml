@@ -10,8 +10,9 @@
   to = "/index.html"
   status = 200
 
-# Vite fingerprints everything under /assets, and the 47 MB of music never
-# changes, so both can be cached for a year.
+# Vite fingerprints everything under /assets, so it can be cached for a year.
+# So can the 5 MB of /music, which has no fingerprint: a track that changes needs
+# a new file name, or players keep the old one.
 [[headers]]
   for = "/assets/*"
   [headers.values]

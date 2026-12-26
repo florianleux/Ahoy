@@ -14,6 +14,10 @@ class AudioManager {
   private sounds: Record<string, HTMLAudioElement> = {};
   private music: Record<string, HTMLAudioElement> = {};
 
+  constructor() {
+    this.preloadGameSounds();
+  }
+
   /**
    * Load and cache a sound effect
    * @param {string} key - Unique identifier for the sound
@@ -52,6 +56,8 @@ class AudioManager {
   ): HTMLAudioElement {
     if (!this.music[key]) {
       this.music[key] = new Audio(path);
+      // new Audio() downloads right away: wait for play() to fetch a whole track.
+      this.music[key].preload = "none";
       if (options.volume !== undefined) {
         this.music[key].volume = options.volume;
       }
@@ -183,13 +189,13 @@ class AudioManager {
   /**
    * Preload all game sounds
    */
-  preloadGameSounds(): void {
+  private preloadGameSounds(): void {
     this.loadSound("click", assetUrl("music/click.wav"), { volume: 1 });
     this.loadSound("hit", assetUrl("music/hit.wav"), { volume: 0.7 });
     this.loadSound("destroyed", assetUrl("music/hit.wav"), { volume: 0.7 });
     this.loadSound("missed", assetUrl("music/missed.mp3"), { volume: 0.7 });
     this.loadSound("placed", assetUrl("music/placed.wav"), { volume: 1 });
-    this.loadMusic("home", assetUrl("music/home.wav"), {
+    this.loadMusic("home", assetUrl("music/home.mp3"), {
       volume: 0.15,
       loop: true
     });
