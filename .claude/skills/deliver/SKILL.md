@@ -24,7 +24,7 @@ All implementation, commits, and PR creation happen inside this worktree. This k
 
 Use `gh issue view <number> --comments` to fetch the GitHub issue the user pointed at. Include description, labels, and comments.
 
-If the issue references a spec, read that too. This repo has **no `specs/` directory yet** — the standing domain reference is [`CLAUDE.md`](CLAUDE.md) (architecture, conventions, pitfalls), plus `REFACTORING_SUMMARY.md` and `REMAINING_AUDIT_ISSUES.md` for known debt. Create `specs/` only when a multi-session build actually needs one.
+If the issue references a spec, read that too. This repo has **no `specs/` directory yet** — the standing domain reference is [`CLAUDE.md`](CLAUDE.md) (architecture, conventions, pitfalls). Create `specs/` only when a multi-session build actually needs one.
 
 Summarize:
 - What the issue asks for (1-3 sentences)
